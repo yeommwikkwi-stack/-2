@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOYUNSEO DESIGN STUDIO korea</title>
+    <!-- Modern Gothic Font: Pretendard for extreme clarity, Playfair Display for elegance -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f6f2;          /* Clean paper beige */
+            --bg-card: #fdfcfb;           /* Soft off-white for cards, matching the palette */
+            --text-primary: #1a1a1a;      /* Sharp modern black */
+            --text-secondary: #4a4a4a;    /* Clean gray */
+            --text-muted: #999999;
+            --border-color: #e0dcd0;
+            --accent-red: #a12b25;         /* Deep Korean seal red */
+            --accent-wood: #8d7b68;        /* Soft wood tone */
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            letter-spacing: -0.02em; /* Tighter letter-spacing for clean Gothic look */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); }
+
+        /* Typography Override for clean look */
+        h1, h2, h3, .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        section {
+            padding: 120px 0;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: multiply;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: rgba(248, 246, 242, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain; /* Shows full logo shape without cropping */
+            background-color: transparent;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            padding: 2px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-left: 5px;
+            color: var(--accent-red);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1, .hero .slogan, .hero .scroll-hint {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero .slogan {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--text-secondary);
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .hero-brand-korea {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--accent-red);
+            margin-left: 15px;
+            vertical-align: middle;
+        }
+
+        /* Brand Section */
+        .brand-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .brand-image-box {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px; /* Artistic padding for the frame look */
+            overflow: hidden;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.02);
+        }
+
+        .brand-image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Prevents cropping, shows full shape */
+            transition: transform 1.5s ease;
+        }
+
+        .brand-image-box:hover img {
+            transform: scale(1.05);
+        }
+
+        .brand-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            word-break: keep-all;
+            margin-bottom: 40px;
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            cursor: pointer;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .series-detail {
+            margin-top: 80px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1s ease;
+        }
+
+        .series-detail h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .series-detail p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            word-break: keep-all;
+            margin-bottom: 30px;
+        }
+
+        .series-detail .meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .series-detail .meta strong {
+            color: var(--text-primary);
+        }
+
+        /* Tabs Section */
+        .tabs-wrap {
+            margin-top: 60px;
+        }
+
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+
+        .tab-link {
+            padding: 20px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab-link.active {
+            color: var(--text-primary);
+        }
+
+        .tab-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-red);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .tab-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .tab-text p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .tab-image {
+            height: 350px;
+            background-color: #eee;
+            overflow: hidden;
+        }
+
+        .tab-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        footer .logo-text { color: #fff; margin-bottom: 20px; display: inline-block; }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .contact-info .info-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-info h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--accent-red);
+        }
+
+        .contact-form button {
+            padding: 15px 30px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            width: fit-content;
+        }
+
+        .contact-form button:hover {
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .container { padding: 0 30px; }
+            .hero h1 { font-size: 3.5rem; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px 30px; }
+            header.scrolled { padding: 15px 30px; }
+            .logo-text { font-size: 1rem; }
+            nav { display: none; } /* Hide nav on mobile for simplicity, or could add toggle */
+            .hero h1 { font-size: 2.5rem; }
+            .brand-section { grid-template-columns: 1fr; gap: 40px; }
+            .brand-image-box { height: 400px; }
+            .product-grid { grid-template-columns: 1fr; }
+            .tab-menu { gap: 20px; overflow-x: auto; white-space: nowrap; padding-bottom: 10px; justify-content: flex-start; }
+            .tab-content { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header id="header">
+    <a href="#" class="logo-wrap">
+        <img src="images/image1.png" alt="Logo" class="logo-img">
+        <div class="logo-text">JOYUNSEO DESIGN STUDIO<span>korea</span></div>
+    </a>
+    <nav>
+        <ul>
+            <li><a href="#brand">스튜디오</a></li>
+            <li><a href="#products">컬렉션</a></li>
+            <li><a href="#archive">아카이브</a></li>
+            <li><a href="#contact">문의</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>JOYUNSEO DESIGN STUDIO <span class="hero-brand-korea">korea</span></h1>
+    <p class="slogan">일상 속 스며드는 한국의 미</p>
+</section>
+
+<div class="container">
+    <!-- Brand Philosophy Section -->
+    <section id="brand" class="brand-section reveal">
+        <div class="brand-image-box">
+            <img src="images/image1.png" alt="Brand Image">
+        </div>
+        <div class="brand-content">
+            <h2>디자인 철학</h2>
+            <p>
+                JOYUNSEO DESIGN STUDIO korea는 다양한 제품에 한국적 요소를 가미하여 딱딱한 현대인의 일상에 다채로운 한국의 미가 담긴 디자인을 선보입니다. 
+                우리는 전통의 단순한 재현을 넘어, 현대적인 공간 속에서 조화롭게 숨 쉬는 오브제를 창조하며 삶의 질을 높이는 가치를 지향합니다.
+            </p>
+            <div class="logo-text" style="font-size: 1rem;">JOYUNSEO DESIGN STUDIO<span>korea</span></div>
+        </div>
+    </section>
+
+    <!-- Product Series Section -->
+    <section id="products">
+        <div class="section-title reveal">
+            <p>컬렉션</p>
+            <h2>제품 시리즈</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card reveal">
+                <div class="product-img"><img src="images/image2.png" alt="Hangul"></div>
+                <div class="product-info">
+                    <h3>한글 시리즈</h3>
+                    <p>자음과 모음의 조형미를 현대적 가구로 재해석</p>
+                </div>
+            </div>
+            <div class="product-card reveal" style="transition-delay: 0.2s;">
+                <div class="product-img"><img src="images/image6.jpg" alt="Hanji"></div>
+                <div class="product-info">
+                    <h3>한지 시리즈</h3>
+                    <p>은은한 빛과 결이 살아있는 한국 전통지의 변주</p>
+                </div>
+            </div>
+            <div class="product-card reveal" style="transition-delay: 0.4s;">
+                <div class="product-img"><img src="images/image4.jpg" alt="Changho"></div>
+                <div class="product-info">
+                    <h3>창호 시리즈</h3>
+                    <p>전통 살문의 비례와 여백이 주는 정갈한 아름다움</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="series-detail reveal">
+            <h4>한글 시리즈: 조형적 재구성</h4>
+            <p>
+                한글의 자음과 모음을 조형적으로 분해하여 재구성한 수납 오브제입니다. <br>
+                '조윤서'의 자음과 모음을 형태적 모티프로 활용하여, 한글의 결합원리와 획의 확장구조를 수납장의 모듈형 구조로 적용했습니다. <br>
+                단순한 가구를 넘어 한글이 가진 구조적 아름다움을 공간 속에 구현하고자 했습니다.
+            </p>
+            <div class="meta">
+                <span><strong>소재</strong> 단풍나무 (Maple Wood)</span>
+                <span><strong>마감</strong> 천연 오일 마감</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Archive Tabs Section -->
+    <section id="archive">
+        <div class="section-title reveal">
+            <p>아카이브</p>
+            <h2>디자인 여정</h2>
+        </div>
+        <div class="tabs-wrap reveal">
+            <div class="tab-menu">
+                <div class="tab-link active" onclick="openTab(event, 'tab1')">제작 과정</div>
+                <div class="tab-link" onclick="openTab(event, 'tab2')">천연 소재</div>
+                <div class="tab-link" onclick="openTab(event, 'tab3')">전시 활동</div>
+            </div>
+
+            <div id="tab1" class="tab-content active">
+                <div class="tab-text">
+                    <h3>정교한 설계와 손길</h3>
+                    <p>하나의 제품이 완성되기까지, 수많은 스케치와 견본 제작을 통해 가장 완벽한 선을 찾아냅니다. 한국적 비율의 현대적 구현을 위한 집요한 과정입니다.</p>
+                </div>
+                <div class="tab-image"><img src="images/image3.jpg" alt="Process"></div>
+            </div>
+
+            <div id="tab2" class="tab-content">
+                <div class="tab-text">
+                    <h3>자연에서 온 소재</h3>
+                    <p>나무, 한지, 흙. 자연이 주는 편안한 질감을 살려 시간이 흐를수록 깊이를 더해가는 소재를 엄선하여 사용합니다.</p>
+                </div>
+                <div class="tab-image"><img src="images/image5.jpg" alt="Material"></div>
+            </div>
+
+            <div id="tab3" class="tab-content">
+                <div class="tab-text">
+                    <h3>전시와 소통</h3>
+                    <p>국내외 전시를 통해 한국적 디자인의 가능성을 알리고, 사용자들과의 접점을 넓혀가고 있습니다.</p>
+                </div>
+                <div class="tab-image"><img src="images/image7.jpg" alt="Exhibition"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="section-title">
+            <p>문의하기</p>
+            <h2>함께 만들기</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3>주소</h3>
+                    <p>서울특별시 종로구 북촌로 11길 (가회동)</p>
+                </div>
+                <div class="info-item">
+                    <h3>이메일</h3>
+                    <p>studio@joyunseo.com</p>
+                </div>
+                <div class="info-item">
+                    <h3>인스타그램</h3>
+                    <p>@joyunseo_design</p>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="성함" required>
+                <input type="email" placeholder="이메일" required>
+                <textarea placeholder="메시지" rows="5" required></textarea>
+                <button type="submit">메시지 보내기</button>
+            </form>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="logo-text">JOYUNSEO DESIGN STUDIO<span>korea</span></div>
+    <p style="margin-top: 10px; font-weight: 300; letter-spacing: 0.1em;">일상 속 스며드는 한국의 미</p>
+    <div class="copyright">© 2026 JOYUNSEO DESIGN STUDIO korea. 모든 권리 보유.</div>
+</footer>
+
+<!-- Product Detail Modal -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="" alt="Product Image" class="modal-image">
+        <div class="modal-info">
+            <h3 id="modalTitle">제품 명칭</h3>
+            <p id="modalDesc" class="description">상세 설명이 들어갑니다.</p>
+            <div class="modal-details">
+                <p><strong>소재</strong> <span id="modalMaterial">소재 정보</span></p>
+                <p><strong>특징</strong> <span id="modalFeature">제품의 주요 특징</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Custom Cursor
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    // Header Scroll Effect
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Product Modal Logic
+    function openModal(title, desc, material, feature, imgSrc) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalDesc').innerText = desc;
+        document.getElementById('modalMaterial').innerText = material;
+        document.getElementById('modalFeature').innerText = feature;
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('productModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('productModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside the content
+    window.onclick = function(event) {
+        const modal = document.getElementById('productModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+
+    // Event Listener for Hangul Series Card
+    document.addEventListener('DOMContentLoaded', () => {
+        const hangulCard = document.querySelector('.product-card:first-child');
+        if (hangulCard) {
+            hangulCard.onclick = () => {
+                openModal(
+                    '한글 시리즈',
+                    "한글의 자음과 모음을 조형적으로 분해하여 재구성한 수납 오브제입니다. '조윤서'의 자음과 모음을 형태적 모티프로 활용하여, 한글의 결합원리와 획의 확장구조를 수납장의 모듈형 구조로 적용했습니다. 단순한 가구를 넘어 한글이 가진 구조적 아름다움을 공간 속에 구현하고자 했습니다.",
+                    '단풍나무 (Maple Wood)',
+                    '천연 오일 마감, 모듈형 구조',
+                    'images/image2.png'
+                );
+            };
+        }
+    });
+
+    // Tab Logic
+    function openTab(evt, tabName) {
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        const tabLinks = document.querySelectorAll('.tab-link');
+        tabLinks.forEach(link => link.classList.remove('active'));
+
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+
+    // Reveal Animation
+    function reveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(element => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                element.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', reveal);
+    window.onload = reveal;
+</script>
+
+</body>
+</html>
